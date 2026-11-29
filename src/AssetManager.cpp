@@ -6,6 +6,9 @@
 #include <format>
 #include <stb_image.h>
 #include <ufbx.h>
+// For a lot of filenames, we need to create a generic string
+// and conver to char, otherwise on windows c_str() returns
+// w_char. need to create a copy so creatFromFile has a valid char pointer.
 
 void AssetManager::init()
 {
@@ -17,7 +20,8 @@ void AssetManager::init()
     {
         auto t = m_textures.try_emplace("missingTexture");
         auto missingTexFile = textureFolder / "missingtex.png";
-        t.first->second.createFromFile(missingTexFile.c_str(), true);
+        auto mtxtStr = missingTexFile.string();
+        t.first->second.createFromFile(mtxtStr.c_str(), true);
 
         assert(t.second);
     }
@@ -34,8 +38,6 @@ void AssetManager::loadTextures()
         logToCerr("loading {}\n", filename.string());
         auto [iter, b] = m_textures.try_emplace(filename.stem().string());
         auto &[tname, tex] = *iter;
-        // Create a generic string and conver to char, otherwise on windows c_str returns
-        // w_char. need to create a copy so creatFromFile has a valid char pointer.
         auto pathString = texFile.path().string();
         auto succ = tex.createFromFile(pathString.c_str(), true);
         // TODO:: better impl? currently creating a tex no matter if file is valid/exsist or not

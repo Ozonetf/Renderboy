@@ -27,6 +27,13 @@ pkg install wayland libxkbcommon evdev-proto xorgproto
 ```
 On Cygwin Wayland is not supported but you will need the libXcursor-devel, libXi-devel, libXinerama-devel, libXrandr-devel and libXrender-devel packages to compile for X11. These can be found in the Libs section of the GUI installer and will pull in all other dependencies.
 
+**Install Renderboy**
+```
+cmake -B build -DINSTALL_ASSETS=ON
+cmake --build build
+cmake --install build
+```
+
 ### Windows
 You'll need a C++/C compiler, such as [Visual Studio](https://visualstudio.microsoft.com/downloads/) with C++ workload (Desktop Development with C++ in the installer). ALternaivly you can download [Winlibs](https://winlibs.com/) (recommended if you don't have visual studio), to install it run the following in the terminal:
 ```
