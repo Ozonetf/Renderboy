@@ -12,6 +12,20 @@
 #include <unordered_map>
 #include <unordered_set>
 
+#ifdef ASSET_DIR
+const auto assetFolder = std::filesystem::path{ASSET_DIR};
+const auto textureFolder = std::filesystem::path{ASSET_DIR} / "textures";
+const auto meshFolder = std::filesystem::path{ASSET_DIR} / "mesh";
+const auto shaderFolder = std::filesystem::path{ASSET_DIR} / "shaders";
+const auto skyboxFolder = std::filesystem::path{ASSET_DIR} / "textures" / "skybox";
+#else
+const auto assetFolder = std::filesystem::path{"assets"};
+const auto textureFolder = std::filesystem::path{"assets/textures"};
+const auto meshFolder = std::filesystem::path{"assets/mesh"};
+const auto shaderFolder = std::filesystem::path{"assets/shaders"};
+const auto skyboxFolder = std::filesystem::path{"assets/textures/skybox/"};
+#endif
+
 class AssetManager
 {
   public:

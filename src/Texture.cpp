@@ -1,4 +1,5 @@
 #include "Texture.hpp"
+#include "AssetManager.hpp"
 #include "Helper.hpp"
 #include "main.h"
 #include <filesystem>
@@ -75,7 +76,6 @@ void Texture::createDepthStencil(const int width, const int height)
 
 void Texture::createCubeMap(std::string filename)
 {
-    auto skyboxFolder = std::filesystem::path{"assets/textures/skybox/"};
     for (const auto &st : std::filesystem::directory_iterator(skyboxFolder))
     {
         logToCerr("{}", st.path().filename().string());
@@ -130,7 +130,6 @@ void Texture::createCubeMap()
     glCreateTextures(GL_TEXTURE_CUBE_MAP, 1, &this->m_handle);
     int      c;
     stbi_uc *faces[6];
-    auto     skyboxFolder = std::filesystem::path{"assets/textures/skybox/"};
     for (const auto &st : std::filesystem::directory_iterator(skyboxFolder))
     {
         auto stn = st.path().string();

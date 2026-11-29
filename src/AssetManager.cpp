@@ -9,12 +9,15 @@
 
 void AssetManager::init()
 {
+    auto afpstr = std::filesystem::absolute(assetFolder).string();
+    logToCerr("Asset folder path: {}\n", afpstr);
     // OpenGL tex orientation style
     stbi_set_flip_vertically_on_load(true);
     // init missing texture
     {
         auto t = m_textures.try_emplace("missingTexture");
-        t.first->second.createFromFile("assets/textures/missingtex.png", true);
+        auto missingTexFile = textureFolder / "missingtex.png";
+        t.first->second.createFromFile(missingTexFile.c_str(), true);
 
         assert(t.second);
     }
@@ -22,7 +25,6 @@ void AssetManager::init()
 
 void AssetManager::loadTextures()
 {
-    auto textureFolder = std::filesystem::path{"assets/textures"};
     logToCerr("======================= Loading Textures =======================\n");
     for (const auto &texFile : std::filesystem::directory_iterator(textureFolder))
     {
@@ -58,7 +60,6 @@ Texture &AssetManager::getTexture(std::string texName)
 
 void AssetManager::loadMeshes()
 {
-    auto meshFolder = std::filesystem::path{"assets/mesh"};
     logToCerr("======================= Loading Meshes =======================\n");
     for (const auto &fbxFile : std::filesystem::directory_iterator(meshFolder))
     {
@@ -80,7 +81,6 @@ Mesh &AssetManager::getMesh(std::string meshName)
 
 void AssetManager::loadShaderFiles()
 {
-    const auto shaderFolder = std::filesystem::path{"assets/shaders"};
     logToCerr("======================= Loading Shader Files =======================\n");
     for (const auto &dirEntry : std::filesystem::directory_iterator(shaderFolder))
     {
@@ -116,7 +116,6 @@ GLuint AssetManager::getShaderHandle(std::string shaderName, GLuint program)
 void AssetManager::updateShaders()
 {
     static auto programReloadList = std::unordered_set<GLuint>{};
-    const auto  shaderFolder = std::filesystem::path{"assets/shaders"};
     for (auto &iter : m_shaderFiles)
     {
         auto &shaderFile = iter.second;
